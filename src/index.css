@@ -9,9 +9,9 @@
   --fg-dim: rgba(247, 247, 247, 0.58);
   --fg-mute: rgba(247, 247, 247, 0.32);
   --line: rgba(247, 247, 247, 0.12);
-  --accent: #e3121b;
+  --accent: #0a1a3f;
 
-  --accent-ink: #ff4d52;
+  --accent-ink: #7f9ce3;
 
 
   --f-display: 'Finlandica', 'Inter', system-ui, sans-serif;
@@ -1184,7 +1184,7 @@ em {
   font-size: 0.3em;
   vertical-align: middle;
   margin-left: 0.3em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .collage {
   position: relative;

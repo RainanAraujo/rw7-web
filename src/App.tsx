@@ -11,6 +11,7 @@ import { Director } from './components/Director'
 import { Works } from './components/Works'
 import { Recognition } from './components/Recognition'
 import { Cinema } from './components/Cinema'
+import { World } from './components/World'
 import { Clients } from './components/Clients'
 import { Contact } from './components/Contact'
 import { VideoModal, type ModalVideo } from './components/VideoModal'
@@ -41,6 +42,7 @@ export default function App() {
         <Director />
         <Works onPlay={setVideo} />
         <Recognition />
+        <World />
         <Cinema onPlay={setVideo} />
         <Clients />
         <Contact />

@@ -125,9 +125,12 @@ function MockFrame({
  * Thumbnail do YouTube em alta. Se o vídeo não tiver `maxresdefault`
  * (o YouTube devolve um placeholder cinza de 120px), cai para `hqdefault`.
  */
-export function YtThumb({ id, alt, className = '' }: { id: string; alt: string; className?: string }) {
+export function YtThumb({ id, alt, className = '', zoom }: { id: string; alt: string; className?: string; zoom?: number }) {
   const fallback = (img: HTMLImageElement) => {
-    if (!img.src.includes('hqdefault')) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+    if (img.src.includes('hqdefault')) return
+    // a hqdefault é 4:3 com tarjas pretas em cima e embaixo; a classe amplia para cortá-las
+    img.classList.add('yt-lb')
+    img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
   }
   return (
     <img
@@ -135,6 +138,7 @@ export function YtThumb({ id, alt, className = '' }: { id: string; alt: string; 
       src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
       alt={alt}
       loading="lazy"
+      style={zoom ? { scale: String(zoom) } : undefined}
       onLoad={(e) => e.currentTarget.naturalWidth <= 120 && fallback(e.currentTarget)}
       onError={(e) => fallback(e.currentTarget)}
     />

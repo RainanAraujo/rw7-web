@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { director } from '../data/content'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
 import { Still } from './Media'
-import { Words } from './Split'
 
 export function Director() {
   const ref = useRef<HTMLElement>(null)
@@ -61,12 +60,16 @@ export function Director() {
 
       <div className="director__top">
         <div className="director__portrait">
-          <Still label={director.portrait.label} alt={director.name} tone={4} />
+          <Still src={director.portrait.src} label={director.portrait.label} alt={director.name} tone={4} />
         </div>
 
         <div className="director__intro">
-          <h2 className="director__name display">
-            <Words text={director.name} />
+          <h2 className="director__name">
+            <span className="w">
+              <span className="w__i">
+                <img src={director.logo} alt={director.name} width={1600} height={255} />
+              </span>
+            </span>
           </h2>
           <p className="director__lead">{director.intro}</p>
         </div>

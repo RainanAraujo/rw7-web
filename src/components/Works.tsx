@@ -40,7 +40,10 @@ export function Works({ onPlay }: { onPlay: (v: ModalVideo) => void }) {
     { scope: ref, dependencies: [filter], revertOnUpdate: true },
   )
 
-  const play = (w: Work) => onPlay({ youtube: w.youtube, title: w.title, subtitle: w.client })
+  const play = (w: Work) => {
+    if (w.youtube) onPlay({ youtube: w.youtube, title: w.title, subtitle: w.client })
+    else if (w.href) window.open(w.href, '_blank', 'noopener')
+  }
 
   return (
     <section className="works section" id="trabalhos" ref={ref}>
@@ -73,9 +76,14 @@ export function Works({ onPlay }: { onPlay: (v: ModalVideo) => void }) {
 
       <div className="works__grid">
         {list.map((w, i) => (
-          <button className={`work ${i === 0 ? 'work--feature' : ''}`} key={w.id} onClick={() => play(w)} data-cursor="PLAY">
+          <button
+            className={`work ${i === 0 ? 'work--feature' : ''}`}
+            key={w.id}
+            onClick={() => play(w)}
+            data-cursor={w.youtube ? 'PLAY' : 'ABRIR'}
+          >
             <div className="work__media">
-              <YtThumb id={w.youtube} alt={w.title} />
+              {w.youtube ? <YtThumb id={w.youtube} alt={w.title} zoom={w.zoom} /> : <img className="media" src={w.thumb} alt={w.title} loading="lazy" />}
             </div>
             <div className="work__shade" />
             <span className="work__play" aria-hidden="true">

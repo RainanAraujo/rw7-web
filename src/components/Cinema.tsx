@@ -39,13 +39,15 @@ export function Cinema({ onPlay }: { onPlay: (v: ModalVideo) => void }) {
       </h2>
 
       {films.map((f, i) => (
-        <article className={`film ${i % 2 ? 'film--rev' : ''}`} key={f.id}>
+        <article className={`film ${i % 2 ? 'film--rev' : ''} ${f.poster.src ? 'film--tall' : ''}`} key={f.id}>
           <div
             className="film__poster"
             data-cursor={f.youtube ? 'ASSISTIR' : undefined}
             onClick={() => f.youtube && onPlay({ youtube: f.youtube, title: f.title, subtitle: f.meta })}
           >
-            {f.youtube ? (
+            {f.poster.src ? (
+              <Still src={f.poster.src} label={f.poster.label} alt={`Pôster de ${f.title}`} />
+            ) : f.youtube ? (
               <YtThumb id={f.youtube} alt={`Cena de ${f.title}`} />
             ) : (
               <Still label={f.poster.label} tone={5} />
@@ -62,6 +64,16 @@ export function Cinema({ onPlay }: { onPlay: (v: ModalVideo) => void }) {
                 {s}
               </p>
             ))}
+            {f.credits && (
+              <dl className="film__credits film__fade">
+                {f.credits.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <div className="film__actions film__fade">
               {f.youtube && (
                 <button className="btn btn--accent" onClick={() => onPlay({ youtube: f.youtube!, title: f.title, subtitle: f.meta })}>
@@ -71,11 +83,11 @@ export function Cinema({ onPlay }: { onPlay: (v: ModalVideo) => void }) {
                   Assistir ao filme
                 </button>
               )}
-              {f.link && (
-                <a className="btn" href={f.link.href} target="_blank" rel="noreferrer">
-                  {f.link.label} ↗
+              {f.links.map((l) => (
+                <a className="btn" key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                  {l.label} ↗
                 </a>
-              )}
+              ))}
             </div>
           </div>
         </article>

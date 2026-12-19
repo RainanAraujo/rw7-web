@@ -34,15 +34,8 @@ export const nav = [
 ]
 
 export const hero = {
-  // MOCK — quando tiver o vídeo:
-  // footage: {
-  //   src: '/media/hero.mp4',              // 16:9, ~1920px, 10–20s, sem áudio
-  //   srcMobile: '/media/hero-vertical.mp4', // 9:16, ~1080px (opcional)
-  //   poster: '/media/hero.jpg',
-  //   posterMobile: '/media/hero-vertical.jpg',
-  //   label: 'hero',
-  // },
-  footage: { label: 'hero.mp4 + hero-vertical.mp4' } as Footage,
+  // para o celular em pé, dá pra adicionar srcMobile: '/media/hero-vertical.mp4' (9:16)
+  footage: { src: '/media/hero.mp4', poster: '/media/hero.jpg', label: 'hero' } as Footage,
   title: ['Será que', 'dá pra', 'fazer?'],
   sub: 'Por aqui, a resposta costuma começar com uma ideia.',
 }
@@ -56,38 +49,39 @@ export const about = {
     'Mudam os clientes, os formatos, as tecnologias e os desafios. Nossa maneira de trabalhar continua a mesma: pensar junto, criar com liberdade e assumir a responsabilidade de fazer acontecer.',
   ],
   pillars: ['Pensar junto', 'Criar com liberdade', 'Fazer acontecer'],
+  team: '/media/equipe.jpg',
 }
 
 export const services = [
   {
-    title: 'Publicidade',
-    text: 'Comerciais e filmes para marcas que querem ser lembradas.',
-    footage: { label: 'publicidade.mp4' } as Footage, // MOCK
-  },
-  {
     title: 'Filmes institucionais',
     text: 'A história da sua empresa contada do jeito que as pessoas sentem.',
-    footage: { label: 'institucional.mp4' } as Footage, // MOCK
+    footage: { src: '/media/institucional.mp4', poster: '/media/institucional.jpg', label: 'institucional' } as Footage,
   },
   {
     title: 'Videoclipes',
     text: 'Da ideia ao corte final, com a música no centro de tudo.',
-    footage: { label: 'videoclipes.mp4' } as Footage, // MOCK
+    footage: { src: '/media/videoclipes.mp4', poster: '/media/videoclipes.jpg', label: 'videoclipes' } as Footage,
   },
   {
     title: 'Grandes eventos',
     text: 'Bastidores de festivais, multidões e aftermovies desde antes de terem esse nome.',
-    footage: { label: 'eventos.mp4' } as Footage, // MOCK
+    footage: { src: '/media/grandes-eventos.mp4', poster: '/media/grandes-eventos.jpg', label: 'grandes-eventos' } as Footage,
   },
   {
-    title: 'Campanhas',
+    title: 'Cobertura de shows',
+    text: 'Palco, público e bastidor registrados com a energia de quem estava lá.',
+    footage: { src: '/media/cobertura-shows.mp4', poster: '/media/cobertura-shows.jpg', label: 'cobertura-shows' } as Footage,
+  },
+  {
+    title: 'Política',
     text: 'Estratégia, roteiro e produção para campanhas que precisam chegar longe.',
-    footage: { label: 'campanhas.mp4' } as Footage, // MOCK
+    footage: { src: '/media/politica.mp4', poster: '/media/politica.jpg', label: 'politica' } as Footage,
   },
   {
     title: 'Conteúdo para todas as telas',
     text: 'Do telão ao vertical no celular. Cada formato com sua linguagem.',
-    footage: { label: 'conteudo.mp4' } as Footage, // MOCK
+    footage: { src: '/media/todas-as-telas.mp4', poster: '/media/todas-as-telas.jpg', label: 'todas-as-telas' } as Footage,
   },
 ]
 
@@ -104,7 +98,8 @@ export const statement = {
 export const director = {
   name: 'Rwanyto Oscar',
   nickname: 'O Cineasta do Povo',
-  portrait: { label: 'rwanyto_retrato.jpg' }, // MOCK
+  logo: '/brand/logo-rwanyto-oscar.png',
+  portrait: { src: '/media/fotos/rwanyto-oscar.jpg', label: 'rwanyto-oscar' },
   intro:
     'Nasceu em Pedreiras, no interior do Maranhão, filho de artistas circenses. Talvez venha daí essa mania de achar que tudo pode virar espetáculo. Ou, pelo menos, um bom vídeo.',
   outro:
@@ -150,7 +145,14 @@ export const director = {
 
 export type Work = {
   id: string
-  youtube: string
+  /** ID do YouTube (abre no player do site) */
+  youtube?: string
+  /** link externo, para vídeos fora do YouTube (abre em nova aba) */
+  href?: string
+  /** capa, quando não é YouTube */
+  thumb?: string
+  /** amplia a capa para cortar tarjas pretas que fazem parte do próprio vídeo (ex.: 1.34) */
+  zoom?: number
   title: string
   client: string
   category: string
@@ -160,14 +162,23 @@ export const workCategories = ['Todos', 'Institucional', 'TV', 'Clipe', 'Shows',
 
 export const works: Work[] = [
   { id: 'piaui-1', youtube: 'E2Ga1U3a89A', title: 'Tai Piauí', client: 'Governo do Piauí', category: 'Institucional' },
+  { id: 'balada-perde', youtube: 'rYtrrIemCog', title: 'A Balada Perde', client: 'Jerry Smith feat. Solange Almeida', category: 'Clipe' },
+  {
+    id: 'domingao',
+    href: 'https://globoplay.globo.com/v/12774722/',
+    thumb: '/media/globo-domingao.jpg',
+    title: 'Domingão com Huck',
+    client: 'TV Globo · Globoplay',
+    category: 'TV',
+  },
   { id: 'babacu', youtube: '58KTBOF7zA4', title: 'Babaçu Love', client: 'Backstage', category: 'Backstage' },
   { id: 'globo-1', youtube: 'x823XEosbgU', title: 'Verdes Mares — 01', client: 'Globo / Verdes Mares', category: 'TV' }, // MOCK título
-  { id: 'clipe-1', youtube: 'A3sPqBc5jxc', title: 'Clipe musical', client: 'Videoclipe', category: 'Clipe' }, // MOCK título
+  { id: 'clipe-1', youtube: 'A3sPqBc5jxc', zoom: 1.34, title: 'Clipe musical', client: 'Videoclipe', category: 'Clipe' }, // MOCK título
   { id: 'piaui-2', youtube: 'Ke2f5tapVZM', title: 'Tai Piauí — 02', client: 'Governo do Piauí', category: 'Institucional' },
   { id: 'globo-2', youtube: '65TgapGlD3w', title: 'Verdes Mares — 02', client: 'Globo / Verdes Mares', category: 'TV' }, // MOCK título
   { id: 'shows-1', youtube: 'QCZIqumwAxE', title: 'Cobertura de shows', client: 'Ao vivo', category: 'Shows' }, // MOCK título
   { id: 'globo-3', youtube: 'GlAZm8bGFV8', title: 'Verdes Mares — 03', client: 'Globo / Verdes Mares', category: 'TV' }, // MOCK título
-  { id: 'globo-4', youtube: 'Ci4xz3RFY_k', title: 'Verdes Mares — 04', client: 'Globo / Verdes Mares', category: 'TV' }, // MOCK título
+  { id: 'globo-4', youtube: 'Ci4xz3RFY_k', zoom: 1.5, title: 'Verdes Mares — 04', client: 'Globo / Verdes Mares', category: 'TV' }, // MOCK título
 ]
 
 export const recognition = {
@@ -175,18 +186,31 @@ export const recognition = {
   text: 'Ao longo da nossa trajetória, produções da RW7 ganharam espaço em programas como Jô Soares, Altas Horas, Programa Silvio Santos, Domingão, É de Casa e Encontro.',
   punch: 'Daquelas ideias que começaram pequenas e foram parar na televisão de milhões de brasileiros.',
   shows: ['Jô Soares', 'Altas Horas', 'Programa Silvio Santos', 'Domingão', 'É de Casa', 'Encontro'],
-  // MOCK — imagens editadas de bastidores / aparições na TV
+  // fotos de bastidores e aparições na TV (verticais) em /public/media/fotos
   stills: [
-    { label: 'bastidor_01.jpg' },
-    { label: 'jo_soares.jpg' },
-    { label: 'bastidor_02.jpg' },
-    { label: 'altas_horas.jpg' },
-    { label: 'domingao.jpg' },
-    { label: 'bastidor_03.jpg' },
+    { src: '/media/fotos/globo.jpg', label: 'Rwanyto Oscar nos Estúdios Globo' },
+    { src: '/media/fotos/mtv.jpg', label: 'Rwanyto Oscar na MTV' },
+    { src: '/media/fotos/encontro-bastidores.jpg', label: 'Bastidores de gravação na TV' },
+    { src: '/media/fotos/mais-voce-ana-maria.jpg', label: 'Bastidores de programa de TV' },
+    { src: '/media/fotos/bastidores-camarim.jpg', label: 'Bastidores de show' },
+    { src: '/media/fotos/encontro-patricia-poeta.jpg', label: 'Nos estúdios de TV' },
   ],
+
 }
 
-export const films = [
+export type Film = {
+  id: string
+  title: string
+  meta: string
+  synopsis: string[]
+  /** pôster vertical (2:3); sem src, usa a thumb do YouTube */
+  poster: { src?: string; label: string }
+  youtube?: string
+  links: { label: string; href: string }[]
+  credits?: [string, string][]
+}
+
+export const films: Film[] = [
   {
     id: 'quentinha',
     title: 'Quentinha',
@@ -195,9 +219,35 @@ export const films = [
       'Um casal começa a vender quentinhas para complementar a renda. Quando o dinheiro não é suficiente, os dois passam a procurar maneiras secretas de ganhar um pouco mais.',
       'Uma história sobre relacionamentos, dificuldades financeiras e segredos.',
     ],
-    poster: { label: 'quentinha_poster.jpg' }, // MOCK
+    poster: { src: '/media/quentinha-poster.jpg', label: 'quentinha' },
     youtube: undefined as string | undefined,
-    link: { label: 'Ver no Porta Curtas', href: '#' }, // MOCK — link do Porta Curtas não veio no briefing
+    links: [
+      { label: 'Assistir no Claro tv+', href: 'https://www.clarotvmais.com.br/filme/quentinha/3575394' },
+      { label: 'Assistir no Siará+', href: 'https://siaramais.cultura.ce.gov.br/filme/?name=quentinha' },
+    ],
+    credits: undefined as [string, string][] | undefined,
+  },
+  {
+    id: 'ela-me-rio',
+    title: 'Ela Me Rio',
+    meta: 'Curta-metragem · Ficção · 2025',
+    synopsis: [
+      'Filho de pescador e vendedor de peixes na feira local, Joabio vê sua rotina mudar quando se apaixona à primeira vista por Nati, uma estudante de escola particular. O que parecia ser o começo de uma história de amor ganha novos contornos quando seu amigo Romário revela que a garota é filha do influente deputado Bacuri.',
+      'Entre encontros, desencontros e diferenças sociais, Ela Me Rio mistura humor e sensibilidade para contar uma história sobre as descobertas da juventude e a coragem de viver o primeiro amor.',
+      'Produzido pelos estudantes do CETI Djalma Nunes, em Floriano, no Piauí, o curta é resultado da primeira edição do projeto Cinema na Escola – SEDUC, lançado em 2024. Uma obra que revela novos talentos e celebra o cinema como instrumento de expressão, criatividade e transformação na educação pública.',
+    ],
+    poster: { label: 'ela_me_rio' },
+    youtube: 'o2gTk3muvts' as string | undefined,
+    links: [] as { label: string; href: string }[],
+    credits: [
+      ['Direção', 'Kayky Sampaio'],
+      ['Produção executiva', 'Rwanyto Oscar'],
+      ['Elenco', 'Jeovane Keyte, Ana Avelino, Kayky Sampaio e Hyhago Gomes'],
+      ['Duração', '11min32s'],
+      ['Gênero', 'Comédia romântica adolescente'],
+      ['Classificação', 'Livre'],
+      ['Realização', 'SEDUC – Piauí'],
+    ] as [string, string][] | undefined,
   },
   {
     id: 'a-gosto-de-deus',
@@ -210,38 +260,50 @@ export const films = [
     ],
     poster: { label: 'a_gosto_de_deus_poster.jpg' },
     youtube: 'M34vmDvDgyg' as string | undefined,
-    link: undefined as { label: string; href: string } | undefined,
+    links: [] as { label: string; href: string }[],
+    credits: undefined as [string, string][] | undefined,
   },
 ]
 
 export const clients = {
   title: 'Boas ideias também nascem de boas parcerias.',
   text: 'Ao longo da nossa trajetória, tivemos a oportunidade de criar para marcas, empresas e projetos de diferentes segmentos. Cada parceria trouxe um novo desafio. E cada desafio, uma nova história para contar.',
-  // MOCK — trocar `logo` pelo caminho do SVG/PNG em /public/media/clientes
+  // logos em /public/media/clientes (PNG transparente ou SVG). Por padrão viram silhueta branca;
+  // `tone: true` mantém os tons em cinza (para logos com volume/gradiente, que virariam um borrão)
   list: [
-    { name: 'Beach Park', logo: '' },
-    { name: 'Fortal', logo: '' },
-    { name: 'BSPAR', logo: '' },
-    { name: 'DMV Imóveis', logo: '' },
-    { name: 'Skol', logo: '' },
-    { name: 'TV Clube', logo: '' },
-    { name: 'Governo do Ceará', logo: '' },
-    { name: 'Governo do Piauí', logo: '' },
-    { name: 'Siriguella', logo: '' },
+    { name: 'Beach Park', logo: '/media/clientes/beach-park.png' },
+    { name: 'Fortal', logo: '/media/clientes/fortal.png' },
+    { name: 'BSPAR', logo: '/media/clientes/bspar.png' },
+    { name: 'DMV Imóveis', logo: '/media/clientes/dmv.png' },
+    { name: 'Skol', logo: '' }, // MOCK: o arquivo da Skol veio corrompido (era uma página HTML)
+    { name: 'TV Clube', logo: '/media/clientes/tv-clube.png', tone: true },
+    { name: 'Sistema Verdes Mares', logo: '/media/clientes/verdes-mares.svg' },
+    { name: 'Governo do Ceará', logo: '/media/clientes/gov-ceara.png' },
+    { name: 'Governo do Piauí', logo: '/media/clientes/gov-piaui.svg' },
+    { name: 'Siriguella', logo: '/media/clientes/siriguella.png', tone: true },
   ],
 }
+
+/** Países onde a RW7 já filmou. `flag` = arquivo em /public/media/bandeiras */
+export const countries = [
+  { name: 'Estados Unidos', flag: 'us' },
+  { name: 'França', flag: 'fr' },
+  { name: 'Portugal', flag: 'pt' },
+  { name: 'Suíça', flag: 'ch' },
+  { name: 'Alemanha', flag: 'de' },
+  { name: 'Peru', flag: 'pe' },
+  { name: 'Paraguai', flag: 'py' },
+]
 
 export const contact = {
   pre: 'No fim das contas, não queremos ser apenas a produtora que você chama para fazer um vídeo.',
   headline: 'Queremos ser a produtora que você chama quando precisa encontrar uma solução.',
-  // MOCK — dados de contato não vieram no briefing
-  email: 'contato@rw7filmes.com.br',
-  phone: '+55 (85) 90000-0000',
-  whatsapp: 'https://wa.me/5585900000000',
-  city: 'Fortaleza · CE — Brasil',
+  phone: '+55 (85) 8996-0007',
+  whatsapp: 'https://wa.me/558589960007',
+  address: ['R. Monsenhor Catão, 1155 · Lj 19', 'Aldeota, Fortaleza · CE'],
+  maps: 'https://share.google/oZyn1zxJnrnI1yG8F',
   socials: [
-    { label: 'Instagram', href: '#' },
-    { label: 'YouTube', href: '#' },
-    { label: 'Vimeo', href: '#' },
+    { label: 'Instagram', href: 'https://www.instagram.com/rw7filmes/' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@Rw7filmes/videos' },
   ],
 }

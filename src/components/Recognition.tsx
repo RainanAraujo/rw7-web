@@ -24,7 +24,8 @@ export function Recognition() {
       })
 
       gsap.utils.toArray<HTMLElement>('.collage__item').forEach((el) => {
-        const speed = Number(el.dataset.speed ?? 1)
+        // no celular a colagem vira grade; parallax desalinha as fotos
+        const speed = window.innerWidth < 768 ? 0 : Number(el.dataset.speed ?? 1)
         gsap.fromTo(
           el,
           { y: 120 * speed },
@@ -74,7 +75,7 @@ export function Recognition() {
       <div className="collage">
         {recognition.stills.map((s, i) => (
           <figure className={`collage__item collage__item--${i}`} data-speed={speeds[i]} key={s.label}>
-            <Still label={s.label} tone={i} />
+            <Still src={s.src} label={s.label} alt={s.label} tone={i} />
           </figure>
         ))}
 

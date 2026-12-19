@@ -55,14 +55,18 @@ export function Contact() {
           <strong>{contact.phone}</strong>
           <span className="contact__arrow">↗</span>
         </a>
-        <a className="contact__card contact__fade" href={`mailto:${contact.email}`}>
-          <span className="label">E-mail</span>
-          <strong>{contact.email}</strong>
+        <a className="contact__card contact__fade" href={contact.maps} target="_blank" rel="noreferrer">
+          <span className="label">Endereço</span>
+          <strong>
+            {contact.address[0]}
+            <br />
+            {contact.address[1]}
+          </strong>
           <span className="contact__arrow">↗</span>
         </a>
         <div className="contact__card contact__fade">
-          <span className="label">Base</span>
-          <strong>{contact.city}</strong>
+          <span className="label">Redes</span>
+          <strong>@rw7filmes</strong>
           <span className="contact__socials">
             {contact.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
@@ -78,7 +82,7 @@ export function Contact() {
           <p className="label">Uma produção</p>
           <Logo className="logo--xl" variant="metal" />
           <p className="label">Direção</p>
-          <p className="credits__name">{director.name}</p>
+          <img className="credits__logo" src={director.logo} alt={director.name} width={1600} height={255} loading="lazy" />
         
         </div>
         <div className="credits__bar">

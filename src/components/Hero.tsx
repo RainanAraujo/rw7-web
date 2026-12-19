@@ -24,7 +24,7 @@ export function Hero({ ready }: { ready: boolean }) {
           .to('.hero__content', { yPercent: -30, opacity: 0, ease: 'none' }, 0)
           .to('.hero__fade', { opacity: 0, ease: 'none' }, 0)
           .to('.letterbox', { height: '24vh', ease: 'none' }, 0)
-          .to('.hero__dim', { opacity: 0.85, ease: 'none' }, 0)
+          .to('.hero__dim', { opacity: 1, ease: 'none' }, 0)
       }
 
       // entrada: as barras de letterbox abrem e o título sobe

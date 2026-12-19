@@ -29,6 +29,20 @@ export function About() {
           scrollTrigger: { trigger: p, start: 'top 88%' },
         })
       })
+      gsap.fromTo(
+        '.about__team',
+        { clipPath: 'inset(12% 8% 12% 8% round 6px)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 6px)',
+          ease: 'none',
+          scrollTrigger: { trigger: '.about__team', start: 'top 90%', end: 'center 55%', scrub: true },
+        },
+      )
+      gsap.fromTo(
+        '.about__team .media',
+        { scale: 1.18 },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: '.about__team', start: 'top bottom', end: 'bottom top', scrub: true } },
+      )
       gsap.from('.about__pillars li', {
         yPercent: 100,
         opacity: 0,
@@ -55,6 +69,10 @@ export function About() {
           </p>
         ))}
       </div>
+
+      <figure className="about__team">
+        <img className="media" src={about.team} alt="Equipe da RW7 Filmes com Rwanyto Oscar" loading="lazy" width={1672} height={941} />
+      </figure>
 
       <ul className="about__pillars">
         {about.pillars.map((p) => (

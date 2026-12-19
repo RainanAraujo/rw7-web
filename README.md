@@ -20,7 +20,8 @@ npm run build    # gera /dist
 |---|---|
 | Vídeos de fundo (hero, serviços, bastidores) | Coloque o `.mp4` em `public/media/` e preencha `src: '/media/arquivo.mp4'` no `footage` correspondente. Use vídeos de 10 a 20 s, mudos, em H.264 e com menos de ~8 MB. |
 | Foto do diretor / imagens da TV / pôster do Quentinha | Use o componente `<Still src="/media/foto.jpg" … />` (sem `src`, aparece o placeholder) |
-| Logos dos clientes | Preencha `logo: '/media/clientes/skol.svg'` em `clients.list` |
-| Contato (e-mail, WhatsApp, redes) | Em `contact`, no `content.ts` |
-| Link do Porta Curtas | Em `films[0].link.href` |
+| Logos dos clientes | PNG transparente ou SVG em `public/media/clientes`, referenciado em `clients.list` |
+| Contato (WhatsApp, endereço, redes) | Em `contact`, no `content.ts` |
+| Filmes (pôster, links, ficha técnica) | Em `films` |
+| Países (bandeiras) | Em `countries`; os SVGs ficam em `public/media/bandeiras` |
 | Trabalhos | Adicione/edite em `works` (basta o ID do YouTube; a thumbnail é automática) |

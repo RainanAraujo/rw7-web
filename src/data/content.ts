@@ -268,19 +268,18 @@ export const films: Film[] = [
 export const clients = {
   title: 'Boas ideias também nascem de boas parcerias.',
   text: 'Ao longo da nossa trajetória, tivemos a oportunidade de criar para marcas, empresas e projetos de diferentes segmentos. Cada parceria trouxe um novo desafio. E cada desafio, uma nova história para contar.',
-  // logos em /public/media/clientes (PNG transparente ou SVG). Por padrão viram silhueta branca;
-  // `tone: true` mantém os tons em cinza (para logos com volume/gradiente, que virariam um borrão)
+  // logos coloridas em /public/media/clientes (PNG transparente ou SVG)
   list: [
     { name: 'Beach Park', logo: '/media/clientes/beach-park.png' },
     { name: 'Fortal', logo: '/media/clientes/fortal.png' },
     { name: 'BSPAR', logo: '/media/clientes/bspar.png' },
     { name: 'DMV Imóveis', logo: '/media/clientes/dmv.png' },
     { name: 'Skol', logo: '' }, // MOCK: o arquivo da Skol veio corrompido (era uma página HTML)
-    { name: 'TV Clube', logo: '/media/clientes/tv-clube.png', tone: true },
-    { name: 'Sistema Verdes Mares', logo: '/media/clientes/verdes-mares.svg' },
+    { name: 'TV Clube', logo: '/media/clientes/tv-clube.png' },
+    { name: 'Sistema Verdes Mares', logo: '/media/clientes/verdes-mares.png' },
     { name: 'Governo do Ceará', logo: '/media/clientes/gov-ceara.png' },
     { name: 'Governo do Piauí', logo: '/media/clientes/gov-piaui.svg' },
-    { name: 'Siriguella', logo: '/media/clientes/siriguella.png', tone: true },
+    { name: 'Siriguella', logo: '/media/clientes/siriguella.png' },
   ],
 }
 

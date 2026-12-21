@@ -1452,13 +1452,13 @@ em {
   transition: border-color 0.5s var(--ease), background 0.5s var(--ease);
 }
 .client img {
-  max-height: 72px;
-  max-width: 78%;
-  width: auto;
+  /* a logo ocupa uma área fixa dentro do card, então nunca é cortada (nem no celular) */
+  position: absolute;
+  inset: 18% 12%;
+  width: 76%;
+  height: 64%;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.62;
-  transition: filter 0.5s, opacity 0.5s;
+  transition: transform 0.5s var(--ease);
 }
 .client__mock {
   font-family: var(--f-display);
@@ -1489,12 +1489,8 @@ em {
   color: var(--fg);
   transform: scale(1.05);
 }
-.client--tone img {
-  filter: grayscale(1) brightness(1.35) contrast(1.1);
-}
 .client:hover img {
-  filter: none;
-  opacity: 1;
+  transform: scale(1.05);
 }
 .client:hover .client__corner {
   opacity: 1;
@@ -1509,6 +1505,10 @@ em {
   }
   .clients__grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .client {
+    aspect-ratio: 16 / 9;
   }
 }
 @media (min-width: 901px) and (max-width: 1200px) {

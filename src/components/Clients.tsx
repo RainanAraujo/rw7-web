@@ -40,7 +40,7 @@ export function Clients() {
 
       <ul className="clients__grid">
         {clients.list.map((c) => (
-          <li className={`client ${"tone" in c && c.tone ? 'client--tone' : ''}`} key={c.name}>
+          <li className="client" key={c.name}>
             {c.logo ? (
               <img src={c.logo} alt={c.name} loading="lazy" />
             ) : (

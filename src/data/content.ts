@@ -3,7 +3,7 @@
  * Tudo marcado com `MOCK` é placeholder — troque quando tiver o material final.
  *
  * Vídeos: coloque os .mp4 em /public/media e preencha o campo `src`
- * (ex.: src: '/media/hero.mp4'). Sem `src`, o site mostra um placeholder animado.
+ * (ex.: src: '/media/hero.mp4'). Sem `src`, o site mostra um placeholder animado. Ao trocar um vídeo, suba o ?v=N para furar o cache.
  */
 
 export type Footage = {
@@ -36,10 +36,10 @@ export const nav = [
 export const hero = {
   // no celular em pé usa o corte vertical (9:16)
   footage: {
-    src: '/media/hero.mp4',
-    poster: '/media/hero.jpg',
-    srcMobile: '/media/hero-mobile.mp4',
-    posterMobile: '/media/hero-mobile.jpg',
+    src: '/media/hero.mp4?v=2',
+    poster: '/media/hero.jpg?v=2',
+    srcMobile: '/media/hero-mobile.mp4?v=2',
+    posterMobile: '/media/hero-mobile.jpg?v=2',
     label: 'hero',
   } as Footage,
   title: ['Será que', 'dá pra', 'fazer?'],
@@ -62,32 +62,32 @@ export const services = [
   {
     title: 'Filmes institucionais',
     text: 'A história da sua empresa contada do jeito que as pessoas sentem.',
-    footage: { src: '/media/institucional.mp4', poster: '/media/institucional.jpg', label: 'institucional' } as Footage,
+    footage: { src: '/media/institucional.mp4?v=2', poster: '/media/institucional.jpg?v=2', label: 'institucional' } as Footage,
   },
   {
     title: 'Videoclipes',
     text: 'Da ideia ao corte final, com a música no centro de tudo.',
-    footage: { src: '/media/videoclipes.mp4', poster: '/media/videoclipes.jpg', label: 'videoclipes' } as Footage,
+    footage: { src: '/media/videoclipes.mp4?v=2', poster: '/media/videoclipes.jpg?v=2', label: 'videoclipes' } as Footage,
   },
   {
     title: 'Grandes eventos',
     text: 'Bastidores de festivais, multidões e aftermovies desde antes de terem esse nome.',
-    footage: { src: '/media/grandes-eventos.mp4', poster: '/media/grandes-eventos.jpg', label: 'grandes-eventos' } as Footage,
+    footage: { src: '/media/grandes-eventos.mp4?v=2', poster: '/media/grandes-eventos.jpg?v=2', label: 'grandes-eventos' } as Footage,
   },
   {
     title: 'Cobertura de shows',
     text: 'Palco, público e bastidor registrados com a energia de quem estava lá.',
-    footage: { src: '/media/cobertura-shows.mp4', poster: '/media/cobertura-shows.jpg', label: 'cobertura-shows' } as Footage,
+    footage: { src: '/media/cobertura-shows.mp4?v=2', poster: '/media/cobertura-shows.jpg?v=2', label: 'cobertura-shows' } as Footage,
   },
   {
     title: 'Política',
     text: 'Estratégia, roteiro e produção para campanhas que precisam chegar longe.',
-    footage: { src: '/media/politica.mp4', poster: '/media/politica.jpg', label: 'politica' } as Footage,
+    footage: { src: '/media/politica.mp4?v=2', poster: '/media/politica.jpg?v=2', label: 'politica' } as Footage,
   },
   {
     title: 'Conteúdo para todas as telas',
     text: 'Do telão ao vertical no celular. Cada formato com sua linguagem.',
-    footage: { src: '/media/todas-as-telas.mp4', poster: '/media/todas-as-telas.jpg', label: 'todas-as-telas' } as Footage,
+    footage: { src: '/media/todas-as-telas.mp4?v=2', poster: '/media/todas-as-telas.jpg?v=2', label: 'todas-as-telas' } as Footage,
   },
 ]
 

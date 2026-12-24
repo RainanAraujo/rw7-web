@@ -34,8 +34,14 @@ export const nav = [
 ]
 
 export const hero = {
-  // para o celular em pé, dá pra adicionar srcMobile: '/media/hero-vertical.mp4' (9:16)
-  footage: { src: '/media/hero.mp4', poster: '/media/hero.jpg', label: 'hero' } as Footage,
+  // no celular em pé usa o corte vertical (9:16)
+  footage: {
+    src: '/media/hero.mp4',
+    poster: '/media/hero.jpg',
+    srcMobile: '/media/hero-mobile.mp4',
+    posterMobile: '/media/hero-mobile.jpg',
+    label: 'hero',
+  } as Footage,
   title: ['Será que', 'dá pra', 'fazer?'],
   sub: 'Por aqui, a resposta costuma começar com uma ideia.',
 }

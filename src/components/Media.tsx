@@ -43,6 +43,7 @@ export function Footage({
   const src = (mobile && footage.srcMobile) || footage.src
   const poster = (mobile && footage.posterMobile) || footage.poster
   const [skip] = useState(shouldSkipVideo)
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     const v = ref.current
@@ -55,27 +56,32 @@ export function Footage({
     return () => io.disconnect()
   }, [src])
 
+  useEffect(() => setPlaying(false), [src])
+
   if (src && skip && poster) {
     return <img className={`media ${className}`} src={poster} alt="" style={{ objectPosition: footage.focus }} />
   }
 
   if (src) {
     return (
-      <video
-        key={src}
-        ref={ref}
-        className={`media ${className}`}
-        src={src}
-        poster={poster}
-        style={{ objectPosition: footage.focus }}
-        muted
-        loop
-        playsInline
-        autoPlay
-        preload={footage.srcMobile || !mobile ? 'auto' : 'metadata'}
-        disablePictureInPicture
-        aria-hidden="true"
-      />
+      // o <video> fica invisível até tocar de verdade: no iOS (modo economia ou
+      // autoplay atrasado) um vídeo parado mostra um botão de play nativo
+      <div className={`media media--video ${playing ? 'is-playing' : ''} ${className}`} aria-hidden="true">
+        {poster && <img src={poster} alt="" style={{ objectPosition: footage.focus }} />}
+        <video
+          key={src}
+          ref={ref}
+          src={src}
+          style={{ objectPosition: footage.focus }}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload={footage.srcMobile || !mobile ? 'auto' : 'metadata'}
+          disablePictureInPicture
+          onPlaying={() => setPlaying(true)}
+        />
+      </div>
     )
   }
 

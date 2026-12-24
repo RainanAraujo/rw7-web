@@ -32,15 +32,19 @@ export function Footage({
   footage,
   className = '',
   tone = 0,
+  priority = false,
 }: {
   footage: FootageType
   className?: string
+  /** vídeo do topo: baixa já na abertura. Os demais só baixam perto da tela. */
+  priority?: boolean
   /** varia a "luz" do placeholder (0–5) */
   tone?: number
 }) {
   const ref = useRef<HTMLVideoElement>(null)
   const mobile = useIsMobile()
   const src = (mobile && footage.srcMobile) || footage.src
+  const av1 = src === footage.src ? footage.srcAv1 : undefined
   const poster = (mobile && footage.posterMobile) || footage.poster
   const [skip] = useState(shouldSkipVideo)
   const [playing, setPlaying] = useState(false)
@@ -50,7 +54,8 @@ export function Footage({
     if (!v) return
     const io = new IntersectionObserver(
       ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
-      { threshold: 0.05 },
+      // começa a baixar um pouco antes de entrar na tela
+      { threshold: 0, rootMargin: '300px 0px' },
     )
     io.observe(v)
     return () => io.disconnect()
@@ -71,16 +76,18 @@ export function Footage({
         <video
           key={src}
           ref={ref}
-          src={src}
           style={{ objectPosition: footage.focus }}
           muted
           loop
           playsInline
-          autoPlay
-          preload={footage.srcMobile || !mobile ? 'auto' : 'metadata'}
+          autoPlay={priority}
+          preload={priority ? 'auto' : 'none'}
           disablePictureInPicture
           onPlaying={() => setPlaying(true)}
-        />
+        >
+          {av1 && <source src={av1} type='video/mp4; codecs="av01.0.08M.10"' />}
+          <source src={src} type="video/mp4" />
+        </video>
       </div>
     )
   }

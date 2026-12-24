@@ -51,7 +51,7 @@ export function Hero({ ready }: { ready: boolean }) {
   return (
     <section className="hero" id="top" ref={ref} data-ready={ready}>
       <div className="hero__media">
-        <Footage footage={hero.footage} tone={0} />
+        <Footage footage={hero.footage} tone={0} priority />
       </div>
       <div className="hero__dim" />
       <div className="letterbox letterbox--top" />

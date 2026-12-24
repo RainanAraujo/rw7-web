@@ -9,6 +9,8 @@
 export type Footage = {
   /** vídeo horizontal (16:9) em /public/media — vazio = placeholder */
   src?: string
+  /** opcional: mesma versão horizontal em AV1 (bem menor); o navegador que não suporta usa `src` */
+  srcAv1?: string
   /** opcional: versão vertical (9:16) para celular em pé */
   srcMobile?: string
   /** imagem mostrada enquanto o vídeo carrega (e se o autoplay for bloqueado) */
@@ -36,9 +38,10 @@ export const nav = [
 export const hero = {
   // no celular em pé usa o corte vertical (9:16)
   footage: {
-    src: '/media/hero.mp4?v=2',
+    src: '/media/hero.mp4?v=3',
+    srcAv1: '/media/hero.av1.mp4?v=3',
     poster: '/media/hero.jpg?v=2',
-    srcMobile: '/media/hero-mobile.mp4?v=2',
+    srcMobile: '/media/hero-mobile.mp4?v=3',
     posterMobile: '/media/hero-mobile.jpg?v=2',
     label: 'hero',
   } as Footage,

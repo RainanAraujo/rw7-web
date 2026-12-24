@@ -283,7 +283,7 @@ export const clients = {
     { name: 'Fortal', logo: '/media/clientes/fortal.png' },
     { name: 'BSPAR', logo: '/media/clientes/bspar.png' },
     { name: 'DMV Imóveis', logo: '/media/clientes/dmv.png' },
-    { name: 'Skol', logo: '' }, // MOCK: o arquivo da Skol veio corrompido (era uma página HTML)
+    { name: 'Skol', logo: '/media/clientes/skol.png' },
     { name: 'TV Clube', logo: '/media/clientes/tv-clube.png' },
     { name: 'Sistema Verdes Mares', logo: '/media/clientes/verdes-mares.png' },
     { name: 'Governo do Ceará', logo: '/media/clientes/gov-ceara.png' },
